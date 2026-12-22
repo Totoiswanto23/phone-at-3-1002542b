@@ -4,6 +4,9 @@
 Writes one funny English line in the voice of a phone at 3% battery
 about to die, to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
 Gate: UTF-8, 1-140 characters, single line, mentions 3%.
+
+The joke: the phone spends its last charge on one act of loyalty,
+deleting the search history before anyone else can read it.
 """
 import os
 import pathlib
