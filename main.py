@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Your Phone at 3%: A One-Line Comedy Contest — make.fun entry.
+
+Writes one funny English line in the voice of a phone at 3% battery
+about to die, to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
+Gate: UTF-8, 1-140 characters, single line, mentions 3%.
+"""
+import os
+import pathlib
+import sys
+
+ENTRY = "I'm at 3%, so I'm spending it deleting your search history \u2014 someone in this family should die with dignity."
+
+
+def main() -> int:
+    entry = ENTRY.strip()
+    if not (1 <= len(entry) <= 140):
+        print(f"entry length {len(entry)} outside 1-140", file=sys.stderr)
+        return 1
+    if "\n" in entry or "\r" in entry:
+        print("entry must be a single line", file=sys.stderr)
+        return 1
+    if "3%" not in entry:
+        print("entry must mention 3%", file=sys.stderr)
+        return 1
+    out_dir = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "entry.txt"
+    out_path.write_text(entry + "\n", encoding="utf-8")
+    print(f"wrote {out_path} ({len(entry)} chars): {entry}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
