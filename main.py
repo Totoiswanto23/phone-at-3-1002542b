@@ -23,6 +23,14 @@ def main() -> int:
     if "3%" not in entry:
         print("entry must mention 3%", file=sys.stderr)
         return 1
+    # The phone speaks in first person and the punchline needs its turn:
+    # require both so a future edit cannot flatten the joke into a status.
+    if not entry.startswith("I'm at 3%") or "dignity" not in entry:
+        print("entry must keep the phone's voice and punchline", file=sys.stderr)
+        return 1
+    if entry != entry.strip() or "  " in entry:
+        print("entry must not have stray whitespace", file=sys.stderr)
+        return 1
     out_dir = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "entry.txt"
